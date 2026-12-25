@@ -1,5 +1,6 @@
 import { animation_duration } from '../../../../script.js';
 import { renderExtensionTemplateAsync } from '../../../extensions.js';
+import { t } from '../../../i18n.js';
 import { POPUP_TYPE, callGenericPopup } from '../../../popup.js';
 import { SlashCommand } from '../../../slash-commands/SlashCommand.js';
 import { ARGUMENT_TYPE, SlashCommandArgument, SlashCommandNamedArgument } from '../../../slash-commands/SlashCommandArgument.js';
@@ -47,7 +48,7 @@ async function doDiceRoll(customDiceFormula, quiet = false) {
     let value = typeof customDiceFormula === 'string' ? customDiceFormula.trim() : $(this).data('value');
 
     if (value == 'custom') {
-        value = await callGenericPopup('Enter the dice formula:<br><i>(for example, <tt>2d6</tt>)</i>', POPUP_TYPE.INPUT, '', { okButton: 'Roll', cancelButton: 'Cancel' });
+        value = await callGenericPopup(t`Enter the dice formula:<br><i>(for example, <tt>2d6</tt>)</i>`, POPUP_TYPE.INPUT, '', { okButton: t`Roll`, cancelButton: t`Cancel` });
     }
 
     if (!value) {
@@ -63,11 +64,11 @@ async function doDiceRoll(customDiceFormula, quiet = false) {
         }
         if (!quiet) {
             const context = SillyTavern.getContext();
-            context.sendSystemMessage('generic', `${context.name1} rolls a ${value}. The result is: ${result.total} (${result.rolls.join(', ')})`, { isSmallSys: true });
+            context.sendSystemMessage('generic', t`${context.name1} rolls a ${value}. The result is: ${result.total} (${result.rolls.join(', ')})`, { isSmallSys: true });
         }
         return { total: String(result.total), rolls: result.rolls.map(String) };
     } else {
-        toastr.warning('Invalid dice formula');
+        toastr.warning(t`Invalid dice formula`);
         return nullValue;
     }
 
@@ -107,7 +108,7 @@ async function addDiceRollButton() {
     $(document).on('click touchend', function (e) {
         const target = $(e.target);
         if (target.is(dropdown) || target.closest(dropdown).length) return;
-        if (target.is(button) && !dropdown.is(':visible')) {
+        if (target.closest(button).length && !dropdown.is(':visible')) {
             e.preventDefault();
 
             dropdown.fadeIn(animation_duration);
@@ -155,7 +156,7 @@ function registerFunctionTools() {
 
         registerFunctionTool({
             name: 'RollTheDice',
-            displayName: 'Dice Roll',
+            displayName: t`Dice Roll`,
             description: 'Rolls the dice using the provided formula and returns the numeric result. Use when it is necessary to roll the dice to determine the outcome of an action or when the user requests it.',
             parameters: rollDiceSchema,
             action: async (args) => {
@@ -184,12 +185,12 @@ jQuery(async function () {
             const result = await doDiceRoll(String(value || '1d6'), quiet);
             return result.total;
         },
-        helpString: 'Roll the dice.',
-        returns: 'roll result',
+        helpString: t`Roll the dice.`,
+        returns: t`roll result`,
         namedArgumentList: [
             SlashCommandNamedArgument.fromProps({
                 name: 'quiet',
-                description: 'Do not display the result in chat',
+                description: t`Do not display the result in chat`,
                 isRequired: false,
                 typeList: [ARGUMENT_TYPE.BOOLEAN],
                 defaultValue: String(false),
@@ -198,7 +199,7 @@ jQuery(async function () {
         ],
         unnamedArgumentList: [
             SlashCommandArgument.fromProps({
-                description: 'dice formula, e.g. 2d6',
+                description: t`dice formula, e.g. 2d6`,
                 isRequired: true,
                 typeList: [ARGUMENT_TYPE.STRING],
             }),

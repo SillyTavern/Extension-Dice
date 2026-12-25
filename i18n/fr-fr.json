@@ -1,0 +1,15 @@
+{
+    "D&D Dice": "Dés D&D",
+    "Use function tool": "Utiliser l'appel de fonction",
+    "Roll Dice": "Lancer les dés",
+    "Enter the dice formula:<br><i>(for example, <tt>2d6</tt>)</i>": "Saisissez la formule de dés :<br><i>(par exemple, <tt>2d6</tt>)</i>",
+    "Roll": "Lancer",
+    "Cancel": "Annuler",
+    "${0} rolls a ${1}. The result is: ${2} (${3})": "${0} lance les dés (${1}). Résultat : ${2} (${3})",
+    "Invalid dice formula": "Formule de dés invalide",
+    "Dice Roll": "Lancer de dés",
+    "Roll the dice.": "Lance les dés.",
+    "roll result": "résultat du lancer",
+    "Do not display the result in chat": "Ne pas afficher le résultat dans le chat",
+    "dice formula, e.g. 2d6": "formule de dés, par ex. 2d6"
+}
