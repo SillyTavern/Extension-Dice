@@ -8,5 +8,8 @@
     "author": "Cohee#1207",
     "version": "2.0.0",
     "homePage": "https://github.com/SillyTavern/Extension-Dice",
-    "auto_update": true
+    "auto_update": true,
+    "i18n": {
+        "fr-fr": "i18n/fr-fr.json"
+    }
 }
